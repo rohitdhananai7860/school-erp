@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School ERP System - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="school-logo">🏫</div>
+                <h1>School ERP System</h1>
+                <p>Excellence in Education Management</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+            </form>
+            <div class="firebase-placeholder">
+                <!-- Firebase Auth Integration Point -->
+                <!-- Add your Firebase API key in config.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="school-logo-small">🏫</div>
+                <span class="school-name">ERP System</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-panel="dashboard">
+                        <span class="nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-panel="students">
+                        <span class="nav-icon">👨‍🎓</span>
+                        Students
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-panel="certificates">
+                        <span class="nav-icon">🏆</span>
+                        Certificates
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-panel="marksheets">
+                        <span class="nav-icon">📋</span>
+                        Marksheets
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-panel="staff">
+                        <span class="nav-icon">👥</span>
+                        Staff
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn--secondary btn--full-width" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span class="welcome-text">Welcome, <span id="userName">Admin</span></span>
+                    <div class="theme-toggle">
+                        <button id="themeToggle" class="btn btn--icon">🌙</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <!-- Dashboard Panel -->
+                <div id="dashboardPanel" class="panel active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍🎓</div>
+                            <div class="stat-content">
+                                <h3 id="totalStudents">150</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3 id="totalStaff">25</h3>
+                                <p>Total Staff</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-content">
+                                <h3 id="totalCertificates">45</h3>
+                                <p>Certificates Issued</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏫</div>
+                            <div class="stat-content">
+                                <h3 id="totalClasses">12</h3>
+                                <p>Active Classes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="recent-activities">
+                            <h2>Recent Activities</h2>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">👨‍🎓</div>
+                                    <div class="activity-content">
+                                        <p>New student John Smith enrolled in 10th Grade</p>
+                                        <span class="activity-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏆</div>
+                                    <div class="activity-content">
+                                        <p>Certificate issued to Emma Johnson</p>
+                                        <span class="activity-time">5 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">📋</div>
+                                    <div class="activity-content">
+                                        <p>Marksheets generated for Mid-Term 2024</p>
+                                        <span class="activity-time">1 day ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <h2>Quick Actions</h2>
+                            <div class="action-buttons">
+                                <button class="btn btn--primary" data-panel="students">Add New Student</button>
+                                <button class="btn btn--secondary" data-panel="certificates">Generate Certificate</button>
+                                <button class="btn btn--secondary" data-panel="marksheets">Create Marksheet</button>
+                                <button class="btn btn--secondary" data-panel="staff">Add Staff Member</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Panel -->
+                <div id="studentsPanel" class="panel">
+                    <div class="panel-header">
+                        <div class="panel-actions">
+                            <button class="btn btn--primary" id="addStudentBtn">Add New Student</button>
+                            <div class="search-box">
+                                <input type="text" id="studentSearch" placeholder="Search students..." class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Form -->
+                    <div id="studentForm" class="form-container hidden">
+                        <h3 id="studentFormTitle">Add New Student</h3>
+                        <form id="studentFormElement">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="studentName" class="form-label">Full Name *</label>
+                                    <input type="text" id="studentName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentId" class="form-label">Student ID *</label>
+                                    <input type="text" id="studentId" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentClass" class="form-label">Class *</label>
+                                    <select id="studentClass" class="form-control" required>
+                                        <option value="">Select Class</option>
+                                        <option value="1st Grade">1st Grade</option>
+                                        <option value="2nd Grade">2nd Grade</option>
+                                        <option value="3rd Grade">3rd Grade</option>
+                                        <option value="4th Grade">4th Grade</option>
+                                        <option value="5th Grade">5th Grade</option>
+                                        <option value="6th Grade">6th Grade</option>
+                                        <option value="7th Grade">7th Grade</option>
+                                        <option value="8th Grade">8th Grade</option>
+                                        <option value="9th Grade">9th Grade</option>
+                                        <option value="10th Grade">10th Grade</option>
+                                        <option value="11th Grade">11th Grade</option>
+                                        <option value="12th Grade">12th Grade</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentSection" class="form-label">Section *</label>
+                                    <select id="studentSection" class="form-control" required>
+                                        <option value="">Select Section</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentRoll" class="form-label">Roll Number *</label>
+                                    <input type="text" id="studentRoll" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentEmail" class="form-label">Email</label>
+                                    <input type="email" id="studentEmail" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentPhone" class="form-label">Phone</label>
+                                    <input type="tel" id="studentPhone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentAddress" class="form-label">Address</label>
+                                    <textarea id="studentAddress" class="form-control" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="guardianName" class="form-label">Guardian Name</label>
+                                    <input type="text" id="guardianName" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="guardianPhone" class="form-label">Guardian Phone</label>
+                                    <input type="tel" id="guardianPhone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="admissionDate" class="form-label">Admission Date</label>
+                                    <input type="date" id="admissionDate" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Save Student</button>
+                                <button type="button" class="btn btn--secondary" id="cancelStudentBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Students List -->
+                    <div id="studentsList" class="data-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Section</th>
+                                    <th>Roll No.</th>
+                                    <th>Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Students will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Certificates Panel -->
+                <div id="certificatesPanel" class="panel">
+                    <div class="panel-header">
+                        <div class="panel-actions">
+                            <button class="btn btn--primary" id="generateCertificateBtn">Generate Certificate</button>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Form -->
+                    <div id="certificateForm" class="form-container hidden">
+                        <h3>Generate Certificate</h3>
+                        <form id="certificateFormElement">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="certificateStudent" class="form-label">Select Student *</label>
+                                    <select id="certificateStudent" class="form-control" required>
+                                        <option value="">Select Student</option>
+                                        <!-- Students will be populated here -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="certificateType" class="form-label">Certificate Type *</label>
+                                    <select id="certificateType" class="form-control" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Academic Excellence">Academic Excellence</option>
+                                        <option value="Participation">Participation</option>
+                                        <option value="Sports Achievement">Sports Achievement</option>
+                                        <option value="Attendance">Perfect Attendance</option>
+                                        <option value="Leadership">Leadership</option>
+                                        <option value="Community Service">Community Service</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="certificateDate" class="form-label">Issue Date *</label>
+                                    <input type="date" id="certificateDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="certificateDescription" class="form-label">Description</label>
+                                    <textarea id="certificateDescription" class="form-control" rows="3" placeholder="Certificate description or achievement details"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Generate Certificate</button>
+                                <button type="button" class="btn btn--secondary" id="cancelCertificateBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Certificate Preview -->
+                    <div id="certificatePreview" class="certificate-preview hidden">
+                        <h3>Certificate Preview</h3>
+                        <div class="certificate-container">
+                            <div class="certificate">
+                                <div class="certificate-border">
+                                    <div class="certificate-header">
+                                        <div class="school-logo-cert">🏫</div>
+                                        <h1>CERTIFICATE</h1>
+                                        <h2>of <span id="certType">Achievement</span></h2>
+                                    </div>
+                                    <div class="certificate-body">
+                                        <p class="cert-text">This is to certify that</p>
+                                        <h3 class="student-name" id="certStudentName">Student Name</h3>
+                                        <p class="cert-text">has been awarded this certificate for</p>
+                                        <p class="cert-description" id="certDescription">Outstanding performance</p>
+                                        <div class="cert-date">
+                                            <p>Date: <span id="certDate">2024-08-26</span></p>
+                                        </div>
+                                    </div>
+                                    <div class="certificate-footer">
+                                        <div class="signatures">
+                                            <div class="signature">
+                                                <div class="signature-line"></div>
+                                                <p>Principal</p>
+                                            </div>
+                                            <div class="signature">
+                                                <div class="signature-line"></div>
+                                                <p>Class Teacher</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="certificate-actions">
+                            <button class="btn btn--primary" id="printCertificateBtn">Print Certificate</button>
+                            <button class="btn btn--secondary" id="downloadCertificateBtn">Download PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Certificates History -->
+                    <div id="certificatesHistory" class="data-table">
+                        <h3>Certificate History</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Certificate Type</th>
+                                    <th>Issue Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="certificatesTableBody">
+                                <!-- Certificates will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Marksheets Panel -->
+                <div id="marksheetsPanel" class="panel">
+                    <div class="panel-header">
+                        <div class="panel-actions">
+                            <button class="btn btn--primary" id="addMarksBtn">Add Marks</button>
+                            <button class="btn btn--secondary" id="generateMarksheetBtn">Generate Marksheet</button>
+                        </div>
+                    </div>
+
+                    <!-- Marks Entry Form -->
+                    <div id="marksForm" class="form-container hidden">
+                        <h3>Enter Marks</h3>
+                        <form id="marksFormElement">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="marksStudent" class="form-label">Select Student *</label>
+                                    <select id="marksStudent" class="form-control" required>
+                                        <option value="">Select Student</option>
+                                        <!-- Students will be populated here -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="marksSubject" class="form-label">Subject *</label>
+                                    <select id="marksSubject" class="form-control" required>
+                                        <option value="">Select Subject</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="English">English</option>
+                                        <option value="Science">Science</option>
+                                        <option value="Social Studies">Social Studies</option>
+                                        <option value="Hindi">Hindi</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Physical Education">Physical Education</option>
+                                        <option value="Art">Art</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="marksObtained" class="form-label">Marks Obtained *</label>
+                                    <input type="number" id="marksObtained" class="form-control" min="0" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="totalMarks" class="form-label">Total Marks *</label>
+                                    <input type="number" id="totalMarks" class="form-control" value="100" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="examTerm" class="form-label">Exam Term *</label>
+                                    <select id="examTerm" class="form-control" required>
+                                        <option value="">Select Term</option>
+                                        <option value="Unit Test 1">Unit Test 1</option>
+                                        <option value="Unit Test 2">Unit Test 2</option>
+                                        <option value="Mid-Term 2024">Mid-Term 2024</option>
+                                        <option value="Final Exam 2024">Final Exam 2024</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Save Marks</button>
+                                <button type="button" class="btn btn--secondary" id="cancelMarksBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Marksheet Generator -->
+                    <div id="marksheetGenerator" class="form-container hidden">
+                        <h3>Generate Marksheet</h3>
+                        <form id="marksheetFormElement">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="marksheetStudent" class="form-label">Select Student *</label>
+                                    <select id="marksheetStudent" class="form-control" required>
+                                        <option value="">Select Student</option>
+                                        <!-- Students will be populated here -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="marksheetTerm" class="form-label">Select Term *</label>
+                                    <select id="marksheetTerm" class="form-control" required>
+                                        <option value="">Select Term</option>
+                                        <option value="Unit Test 1">Unit Test 1</option>
+                                        <option value="Unit Test 2">Unit Test 2</option>
+                                        <option value="Mid-Term 2024">Mid-Term 2024</option>
+                                        <option value="Final Exam 2024">Final Exam 2024</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Generate Marksheet</button>
+                                <button type="button" class="btn btn--secondary" id="cancelMarksheetBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Marksheet Preview -->
+                    <div id="marksheetPreview" class="marksheet-preview hidden">
+                        <h3>Marksheet Preview</h3>
+                        <div class="marksheet-container">
+                            <div class="marksheet">
+                                <div class="marksheet-header">
+                                    <div class="school-info">
+                                        <div class="school-logo-mark">🏫</div>
+                                        <div class="school-details">
+                                            <h2>School Name</h2>
+                                            <p>School Address, City</p>
+                                            <h3>PROGRESS REPORT</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="student-info">
+                                    <div class="info-row">
+                                        <span>Student Name: <strong id="marksheetStudentName"></strong></span>
+                                        <span>Class: <strong id="marksheetClass"></strong></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span>Roll Number: <strong id="marksheetRoll"></strong></span>
+                                        <span>Term: <strong id="marksheetTermName"></strong></span>
+                                    </div>
+                                </div>
+                                <div class="marks-table">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Subject</th>
+                                                <th>Marks Obtained</th>
+                                                <th>Total Marks</th>
+                                                <th>Grade</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="marksheetMarksBody">
+                                            <!-- Marks will be populated here -->
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="total-row">
+                                                <td><strong>Total</strong></td>
+                                                <td><strong id="totalObtained">0</strong></td>
+                                                <td><strong id="grandTotal">0</strong></td>
+                                                <td><strong id="overallGrade">-</strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <div class="marksheet-footer">
+                                    <div class="signatures">
+                                        <div class="signature">
+                                            <div class="signature-line"></div>
+                                            <p>Class Teacher</p>
+                                        </div>
+                                        <div class="signature">
+                                            <div class="signature-line"></div>
+                                            <p>Principal</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="marksheet-actions">
+                            <button class="btn btn--primary" id="printMarksheetBtn">Print Marksheet</button>
+                            <button class="btn btn--secondary" id="downloadMarksheetBtn">Download PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Marks History -->
+                    <div id="marksHistory" class="data-table">
+                        <h3>Marks History</h3>
+                        <div class="table-filters">
+                            <select id="filterClass" class="form-control">
+                                <option value="">All Classes</option>
+                                <option value="10th Grade">10th Grade</option>
+                                <option value="9th Grade">9th Grade</option>
+                            </select>
+                            <select id="filterSubject" class="form-control">
+                                <option value="">All Subjects</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="English">English</option>
+                                <option value="Science">Science</option>
+                            </select>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Subject</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                    <th>Term</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksTableBody">
+                                <!-- Marks will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Staff Panel -->
+                <div id="staffPanel" class="panel">
+                    <div class="panel-header">
+                        <div class="panel-actions">
+                            <button class="btn btn--primary" id="addStaffBtn">Add Staff Member</button>
+                            <div class="search-box">
+                                <input type="text" id="staffSearch" placeholder="Search staff..." class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Form -->
+                    <div id="staffForm" class="form-container hidden">
+                        <h3 id="staffFormTitle">Add Staff Member</h3>
+                        <form id="staffFormElement">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="staffName" class="form-label">Full Name *</label>
+                                    <input type="text" id="staffName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffId" class="form-label">Staff ID *</label>
+                                    <input type="text" id="staffId" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffDepartment" class="form-label">Department *</label>
+                                    <select id="staffDepartment" class="form-control" required>
+                                        <option value="">Select Department</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="English">English</option>
+                                        <option value="Science">Science</option>
+                                        <option value="Social Studies">Social Studies</option>
+                                        <option value="Hindi">Hindi</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Physical Education">Physical Education</option>
+                                        <option value="Art">Art</option>
+                                        <option value="Administration">Administration</option>
+                                        <option value="Library">Library</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffPosition" class="form-label">Position *</label>
+                                    <select id="staffPosition" class="form-control" required>
+                                        <option value="">Select Position</option>
+                                        <option value="Principal">Principal</option>
+                                        <option value="Vice Principal">Vice Principal</option>
+                                        <option value="Head Teacher">Head Teacher</option>
+                                        <option value="Teacher">Teacher</option>
+                                        <option value="Assistant Teacher">Assistant Teacher</option>
+                                        <option value="Librarian">Librarian</option>
+                                        <option value="Lab Assistant">Lab Assistant</option>
+                                        <option value="Administrative Staff">Administrative Staff</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffEmail" class="form-label">Email *</label>
+                                    <input type="email" id="staffEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffPhone" class="form-label">Phone</label>
+                                    <input type="tel" id="staffPhone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffAddress" class="form-label">Address</label>
+                                    <textarea id="staffAddress" class="form-control" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="joiningDate" class="form-label">Joining Date</label>
+                                    <input type="date" id="joiningDate" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffQualification" class="form-label">Qualification</label>
+                                    <input type="text" id="staffQualification" class="form-control" placeholder="e.g., M.A. in English">
+                                </div>
+                                <div class="form-group">
+                                    <label for="staffSalary" class="form-label">Salary</label>
+                                    <input type="number" id="staffSalary" class="form-control" min="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Save Staff</button>
+                                <button type="button" class="btn btn--secondary" id="cancelStaffBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Staff List -->
+                    <div id="staffList" class="data-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <!-- Staff will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+            <button class="toast-close" id="toastClose">×</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            <div class="modal-actions">
+                <button class="btn btn--primary" id="confirmYes">Yes</button>
+                <button class="btn btn--secondary" id="confirmNo">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
